@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en" style="overflow-y: scroll;">
+<head>
+  <meta charset="UTF-8">
+  <title>Newman Summary Report</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.2/styles/default.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/v/bs4/dt-1.10.18/datatables.min.css"/>
+
+<style>
+code.renderMarkdown table, code.renderMarkdown th, code.renderMarkdown td {
+    border: 1px solid black;
+    width: max-content;
+    padding: .75rem;
+}
+
+.theme-dark {
+    --background-color: #222;
+    --bg-card-deck: #444444;
+    --text-color: #ccd2d8;
+    --tab-border: solid 1px #444;
+    --success: #3c9372;
+    --failure: #c24a3f;
+    --warning: #d28c23;
+    --info: #4083b6;
+    --badge-outline: #3c9372;
+    --badge-bg: #cdd3db;
+    --badge-text: #ccd2d9;
+    --failure-row: #c24a3f;
+    --warning-row: #d28c23;
+    --card-bg: #444;
+    --card-footer: #4f5758;
+    --form-input: #ececb5;
+    --hov-text: #d2dae5;
+    --h4-text: #ccd1d9;
+}
+
+.theme-light {
+    --tab-border: solid 1px #fff;
+    --text-color: #000000;
+    --success: #42a745;
+    --failure: #dc3544;
+    --warning: #f4c10b;
+    --info: #49a1b8;
+    --badge-outline: #040411;
+    --badge-bg: #f8f9fa;
+    --badge-text: #fff;
+    --failure-row: #f5c6cb;
+    --warning-row: #ffeeba;
+    --card-bg: #f7f7f7;
+    --hov-text: #fff;
+    --h4-text: #ffffff;
+}
+
+body {
+  padding-top:30px;
+  background-color: var(--background-color)!important;
+  color: var(--text-color);
+}
+
+#execution-data {
+  padding: 10px;
+  border: var(--tab-border);
+  border-top: none;
+}
+
+.nav-tabs {
+  padding-top: 10px;
+  height: 105px;
+  overflow-y: auto;
+}
+
+body.theme-dark .card-header {
+    background-color: #444;
+}
+
+body.theme-light .card-header {
+    background-color: #f7f7f7;
+}
+
+.card-footer {
+    padding: .75rem 1.25rem;
+    background-color: var(--card-footer);
+}
+
+.card-deck {
+    background-color: var(--bg-card-deck)!important;
+}
+.form-control {
+    background: var(--form-input);
+}
+
+.custom-tab {
+  padding: 10px 15px;
+  margin-right: 0px;
+  height: 47px;
+  width: 69px;
+  text-align: center;
+  border: var(--tab-border);
+  border-bottom: none;
+  cursor:pointer;
+}
+
+body.theme-dark .text-white {
+    color: #ccd2d9!important;
+}
+h4 {
+    color: var(--h4-text);
+}
+
+body.theme-dark h1 {
+    color: #ccd2da;
+}
+
+body.theme-dark .bg-light>td {
+    background: #4f5858!important;
+}
+
+body.theme-dark .hljs {
+    background: #0a0a0ab0!important;
+    color: #8d8787!important;
+}
+
+.bg-info {
+    background-color: var(--info)!important;
+}
+.bg-success {
+    background-color: var(--success)!important;
+}
+
+.alert-success {
+    background-color: var(--success)!important;
+}
+
+.alert-warning {
+    background-color: var(--warning)!important;
+}
+
+.alert-info {
+    background-color: var(--info)!important;
+}
+
+.bg-warning {
+    background-color: var(--warning)!important;
+}
+
+.badge-warning {
+    color: var(--badge-text)!important;
+    background-color: var(--warning)!important;
+}
+
+.table-warning>td {
+    background-color: var(--warning-row);
+}
+
+.alert-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-dark .alert-dark {
+    background-color: #636467!important;
+}
+
+body.theme-dark .text-dark {
+    color: #d1dae4!important;
+}
+
+body.theme-dark .badge-light {
+    color: #212529;
+    background-color: #cdd3db;
+}
+
+body.theme-light .badge-light {
+    color: #212529;
+    background-color: #f8f9fa;
+}
+body.theme-light .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-dark .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+.table-danger>td {
+    background-color: var(--failure-row);
+}
+
+body.theme-dark .table .thead-light th {
+    background-color: #4f5858!important;
+    border-color: #dee2e6!important;
+    color: #ccd2d8!important;
+}
+
+.itPassed {
+  background: var(--success);
+  color: white;
+}
+.itFailed {
+  background: var(--failure);
+  color: white;
+}
+
+.resultsInfoPass {
+  color: var(--success);
+  padding-top: 4px;
+}
+
+.resultsInfoFail {
+  color: var(--failure);
+  padding-top: 4px;
+}
+
+.badge-outline-success {
+  color: var(--success);
+  border: 1px solid var(--success);
+  background-color: transparent;
+}
+
+.badge-outline {
+  color: var(--badge-outline);
+  border: 1px solid var(--badge-outline);
+  background-color: transparent;
+}
+
+.btn-outline-success {
+    color: var(--success)!important;
+    border-color: var(--success)!important;
+}
+
+.backToTop:hover {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--hov-text)!important;
+}
+
+.btn-outline-success:hover {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: var(--hov-text)!important;
+}
+
+.btn-outline-secondary {
+  background-color: var(--success)!important;
+  color: var(--hov-text)!important;
+}
+
+body.theme-dark .env-heading {
+    color: #ccd2d9!important;
+}
+
+body, html {
+  height:100%;
+}
+
+.card {
+  overflow:hidden;
+}
+
+body.theme-dark .card-body {
+    background-color: #444;
+}
+
+body.theme-light .card-body {
+    background-color: #f7f7f7;
+}
+
+body.theme-dark .card-body .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+body.theme-light .card-body .bg-danger {
+    background-color: var(--failure)!important;
+}
+
+.card-body .rotate {
+  z-index: 8;
+  float: right;
+  height: 100%;
+}
+
+.card-body .rotate i {
+  color: #14141426;
+  position: absolute;
+  left: 0;
+  left: auto;
+  right: -10px;
+  bottom: 0;
+  display: block;
+  -webkit-transform: rotate(-44deg);
+  -moz-transform: rotate(-44deg);
+  -o-transform: rotate(-44deg);
+  -ms-transform: rotate(-44deg);
+  transform: rotate(-44deg);
+}
+
+.dyn-height {
+  max-height:350px;
+  overflow-y:auto;
+}
+
+.nav-pills .nav-link.active {
+  background-color: transparent!important;
+}
+
+.backToTop {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  right: 20px;
+  z-index: 99;
+  font-size: 15px;
+  outline: none;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.card-header .fa {
+  transition: .3s transform ease-in-out;
+}
+.card-header .collapsed .fa {
+  transform: rotate(90deg);
+}
+
+.single-line-tabs {
+  padding-top: 10px;
+  height: 60px;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 0px;
+  bottom: 4px;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+  box-shadow: 0 0px 15px #2020203d;
+  background: white;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+input:checked + .slider {
+  background-color: #4083b6;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #4083b6;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(24px);
+  -ms-transform: translateX(24px);
+  transform: translateX(24px);
+  background: white;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+table.dataTable td, table.dataTable tr {
+    vertical-align: middle;
+}
+
+body.theme-dark code {
+    color: #ccd2d8!important;
+}
+
+body.theme-light code {
+    color: #000000!important;
+}
+
+.text-wrap {
+    word-wrap: break-word; 
+    min-width: 600px; 
+    max-width: 600px; 
+    white-space: normal;
+}
+
+</style>
+</head>
+<body class="theme-dark">
+<script>
+    function setTheme(themeName) {
+        localStorage.setItem('theme', themeName);
+        document.body.className = themeName;
+    }
+
+    function toggleTheme() {
+        if (localStorage.getItem('theme') === 'theme-light') {
+            setTheme('theme-dark');
+        } else {
+            setTheme('theme-light');
+        }
+    }
+</script>
+  <div class="container">
+        <div class="container">
+            <label>Light</label>
+            <label id="switch" class="switch">
+                <input type="checkbox" onchange="toggleTheme()" id="slider">
+                <span class="slider round"></span>
+            </label>
+            <label>Dark</label>
+        </div>
+        <div class="card">
+        <div class="card-header">
+            <ul class="nav nav-pills mb-3 nav-justified" id="pills-tab" role="tablist">
+            <li class="nav-item bg-info active" data-toggle="tooltip" title="Click to view the Summary">
+                <a class="nav-link text-white" id="pills-summary-tab" data-toggle="pill" href="#pills-summary" role="tab" aria-controls="pills-summary" aria-selected="true">Summary</a>
+            </li>
+            <li class="nav-item bg-success" data-toggle="tooltip" title="Click to view the Requests">
+                <a class="nav-link text-white" id="pills-requests-tab" data-toggle="pill" href="#pills-requests" role="tab" aria-controls="pills-requests" aria-selected="false">Total Requests <span class="badge badge-light">3</span></a>
+            </li>
+            <li class="nav-item bg-danger" data-toggle="tooltip" title="Click to view the Failed Tests">
+                <a class="nav-link text-white" id="pills-failed-tab" data-toggle="pill" href="#pills-failed" role="tab" aria-controls="pills-failed" aria-selected="false">Failed Tests <span class="badge badge-light">0</span></a>
+            </li>
+            <li class="nav-item bg-warning" data-toggle="tooltip" title="Click to view the Skipped Tests">
+                <a class="nav-link text-white" id="pills-skipped-tab" data-toggle="pill" href="#pills-skipped" role="tab" aria-controls="pills-skipped" aria-selected="false">Skipped Tests <span class="badge badge-light">0</span></a>
+            </li>
+            </ul>
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-summary" role="tabcard" aria-labelledby="pills-summary-tab">
+<div class="row">
+  <div class="col-md-9 col-lg-12 main">
+   <h1 class="display-2 text-center">Newman Run Dashboard</h1>
+   <h5 class="text-center">Wednesday, 27 August 2025 05:11:44</h5>
+   <div class="row">
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-success">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-retweet fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Iterations</h6>
+       <h1 class="display-1">1</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-danger">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-list fa-4x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Assertions</h6>
+       <h1 class="display-1">7</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-info">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-plus-circle fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Failed Tests</h6>
+       <h1 class="display-1">0</h1>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+     <div class="card text-white card-warning">
+      <div class="card-body bg-success">
+       <div class="rotate">
+        <i class="fa fa-share fa-5x"></i>
+       </div>
+       <h6 class="text-uppercase">Total Skipped Tests</h6>
+       <h1 class="display-1">0</h1>
+      </div>
+     </div>
+    </div>
+   </div>
+   <hr>
+    <div class="row">
+    <div class="col">
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">File Information</h5>
+                <span><i class="fas fa-file-code"></i></span><strong> Collection:</strong> echogpt_signup<br>
+                
+                
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="card border-info">
+                <div class="card-body">
+                <h5 class="card-title text-uppercase text-white text-center bg-info">Timings and Data</h5>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Total run duration:</strong> 3.1s<br>
+                <span><i class="fas fa-database"></i></span><strong> Total data received:</strong> 14.78KB<br>
+                <span><i class="fas fa-stopwatch"></i></span><strong> Average response time:</strong> 965ms<br>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="row">
+        <div class="col-sm-12 mb-3">
+            <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="thead-inverse">
+                    <tr class="text-center">
+                        <th class="text-uppercase">Summary Item</th>
+                        <th class="text-uppercase">Total</th>
+                        <th class="text-uppercase">Failed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Requests</td>
+                        <td class="text-center">3</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <td>Prerequest Scripts</td>
+                        <td class="text-center">3</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <td>Test Scripts</td>
+                        <td class="text-center">6</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr class="">
+                        <td>Assertions</td>
+                        <td class="text-center">7</td>
+                        <td class="text-center">0</td>
+                    </tr>
+                    <tr class="">
+                        <td>Skipped Tests</td>
+                        <td class="text-center">0</td>
+                        <td class="text-center">-</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    <hr>
+   </div>
+   </div>
+  </div>
+ </div>
+        </div>
+            <div class="tab-pane fade" id="pills-failed" role="tabcard" aria-labelledby="pills-failed-tab">
+                <button id="topOfFailuresScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+                <div class="alert alert-success text-uppercase text-center">
+                     <br><br><h1 class="text-center">There are no failed tests <span><i class="far fa-thumbs-up"></i></span></h1><br><br>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-skipped" role="tabcard" aria-labelledby="pills-skipped-tab">
+                <button id="topOfSkippedScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+                <div class="alert alert-success text-uppercase text-center">
+                    <br><br><h1 class="text-center">There are no skipped tests <span><i class="far fa-thumbs-up"></i></span></h1><br><br>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="pills-requests" role="tabcard" aria-labelledby="pills-requests-tab">
+
+            <button id="topOfRequestsScreen" class="btn btn-outline-success btn-sm backToTop" onclick="topFunction()">Go To Top</button>
+
+            <div class="btn-group float-right" role="group" aria-label="Button Group">
+                <button id="openAll" class="btn btn-outline-success btn-sm float-right" style="text-align: center; width: 140px;">Expand Folders</button>
+                <button id="openAllRequests" class="btn btn-outline-success btn-sm float-right" style="text-align: center; width: 140px;">Expand Requests</button>
+            </div>
+
+    <div class="text-uppercase" id="execution-menu">
+        <h5>1 Iteration available to view</h5>
+        
+        <nav class="table-responsive">
+        <ul class="nav single-line-tabs" id="iterationList">
+        </ul>
+        </nav>
+    </div>
+    <h6 class="text-uppercase text-muted" id="iterationSelected" style="padding-top: 10px;"></h6>
+	<div class="tab-content" id="execution-data">
+            <div id="folder-3759106c-06cc-4190-8fc8-8610aa5bc1f4" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4" aria-expanded="false" aria-controls="collapse" id="requests-3759106c-06cc-4190-8fc8-8610aa5bc1f4" class="collapsed text-white z-block">
+                    Iteration: 1 - send_otp <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4" class="collapse" aria-labelledby="requests-3759106c-06cc-4190-8fc8-8610aa5bc1f4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> POST</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://api.echogpt.live/auth/signup/send-otp" target="_blank">https://api.echogpt.live/auth/signup/send-otp</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 201 - Created</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 2.3s</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 102B</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Type</td>
+                                                        <td class="text-wrap">application/json</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">d9b3338b-c24d-4953-a591-192a105c18d0</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">api.echogpt.live</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Content-Length</td>
+                                                        <td class="text-wrap">110</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Body</h5>
+                                        <div class="dyn-height">
+                                            <pre><code id="copyReqText-0" class="prettyPrint">{
+            &quot;email&quot;: &quot;user123@gmail.com&quot;,
+            &quot;firstName&quot;: &quot;user&quot;,
+            &quot;lastName&quot;: &quot;abc&quot;,
+            &quot;url&quot;: &quot;signup&quot;
+        }</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyReqText-0">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 26 Aug 2025 23:11:42 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json; charset&#x3D;utf-8</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Length</td>
+                                                    <td class="text-wrap">102</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">cloudflare</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Nel</td>
+                                                    <td class="text-wrap">{&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Powered-By</td>
+                                                    <td class="text-wrap">Express</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Access-Control-Allow-Origin</td>
+                                                    <td class="text-wrap">*</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Etag</td>
+                                                    <td class="text-wrap">W/&quot;66-g64fKS+LXdVysobiN0jT1suEjto&quot;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cf-Cache-Status</td>
+                                                    <td class="text-wrap">DYNAMIC</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Report-To</td>
+                                                    <td class="text-wrap">{&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800,&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https://a.nel.cloudflare.com/report/v4?s&#x3D;5U3dO8XYm4PwDwO9QJBg1Zs8yahnZE1L9A0%2FKVAvP%2BZHRnVyp7rtvFFrJ6E3pMBkxuukeTL0rnixfydiwcFaSkfRyInPRPa2j2ZVs6B9aig%3D&quot;}]}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">CF-RAY</td>
+                                                    <td class="text-wrap">97570276ef6adaaf-CGP</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">alt-svc</td>
+                                                    <td class="text-wrap">h3&#x3D;&quot;:443&quot;; ma&#x3D;86400</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-e957fec2-efe7-4ad7-9831-c27e520d2745" class="prettyPrint">{&quot;success&quot;:true,&quot;data&quot;:{&quot;message&quot;:&quot;OTP sent successfully&quot;},&quot;message&quot;:&quot;OTP sent to your email address&quot;}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-e957fec2-efe7-4ad7-9831-c27e520d2745">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >Status code is 201</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >Status code name has string</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >Validate message &#x27;OTP sent successfully&#x27; should be shown</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">3</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-60954d36-f3bf-43c1-8774-e52cc8d26216" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-60954d36-f3bf-43c1-8774-e52cc8d26216" aria-expanded="false" aria-controls="collapse" id="requests-60954d36-f3bf-43c1-8774-e52cc8d26216" class="collapsed text-white z-block">
+                    Iteration: 1 - user_otp <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-60954d36-f3bf-43c1-8774-e52cc8d26216" class="collapse" aria-labelledby="requests-60954d36-f3bf-43c1-8774-e52cc8d26216">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://api.echogpt.live/v1/prompt/active" target="_blank">https://api.echogpt.live/v1/prompt/active</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 78ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 2.21KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">c059ef37-82ed-4f38-956a-1cf2e6ab2a62</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">api.echogpt.live</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 26 Aug 2025 23:11:43 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">application/json; charset&#x3D;utf-8</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Connection</td>
+                                                    <td class="text-wrap">keep-alive</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">cloudflare</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Nel</td>
+                                                    <td class="text-wrap">{&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Powered-By</td>
+                                                    <td class="text-wrap">Express</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Access-Control-Allow-Origin</td>
+                                                    <td class="text-wrap">*</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Etag</td>
+                                                    <td class="text-wrap">W/&quot;8d2-ehR7gssN3psH1Fwi7oLdinTkzKk&quot;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cf-Cache-Status</td>
+                                                    <td class="text-wrap">DYNAMIC</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Report-To</td>
+                                                    <td class="text-wrap">{&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800,&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https://a.nel.cloudflare.com/report/v4?s&#x3D;aYlsv6YkBj%2FM3P2H60Mi9eLyQmcfshREfze6lubHyQle6vGzMYwbCwb1MafwTnizN6cR3j%2F7Ma36d%2FcDjQZMATqikDdz0J6yJ9kn6ifjdg4%3D&quot;}]}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Encoding</td>
+                                                    <td class="text-wrap">br</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">CF-RAY</td>
+                                                    <td class="text-wrap">97570285b89ddaaf-CGP</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">alt-svc</td>
+                                                    <td class="text-wrap">h3&#x3D;&quot;:443&quot;; ma&#x3D;86400</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-c92d79d0-2bc0-402e-820e-4050417ea8d7" class="prettyPrint">{&quot;success&quot;:true,&quot;data&quot;:[{&quot;id&quot;:&quot;674e86f11216fac05fdd12ce&quot;,&quot;title&quot;:&quot;Build a Resume That Shines&quot;,&quot;description&quot;:&quot;Craft a resume tailored to highlight your experience and match the job you want, designed to grab the attention of potential employers.&quot;,&quot;type&quot;:&quot;Text&quot;},{&quot;id&quot;:&quot;674e87d51216fac05fdd12ec&quot;,&quot;title&quot;:&quot;Illustrate a Colorful Fantasy Creature&quot;,&quot;description&quot;:&quot;A mystical creature with shimmering scales, flowing wings, and glowing eyes. The creature is set against a vibrant background of swirling magical energy, evoking a sense of wonder and fantasy.&quot;,&quot;type&quot;:&quot;Image&quot;},{&quot;id&quot;:&quot;674e87301216fac05fdd12dd&quot;,&quot;title&quot;:&quot;Set a Challenge That Transforms You&quot;,&quot;description&quot;:&quot;Create a personalized challenge based on your goals and habits, designed to push you out of your comfort zone and help you grow.&quot;,&quot;type&quot;:&quot;Text&quot;},{&quot;id&quot;:&quot;674e87511216fac05fdd12e0&quot;,&quot;title&quot;:&quot;Write Irresistible Social Content&quot;,&quot;description&quot;:&quot;Generate catchy, clever captions for your photos or videos, perfect for increasing engagement and sparking conversations.&quot;,&quot;type&quot;:&quot;Text&quot;},{&quot;id&quot;:&quot;674e87781216fac05fdd12e3&quot;,&quot;title&quot;:&quot;Generate a Serene Forest Landscape&quot;,&quot;description&quot;:&quot;A peaceful forest scene with tall, dense trees, sunlight filtering through the leaves, and a clear blue sky. The ground is covered in soft moss and there is a small, calm river running through the middle.&quot;,&quot;type&quot;:&quot;Image&quot;},{&quot;id&quot;:&quot;674e86891216fac05fdcf6c2&quot;,&quot;title&quot;:&quot;Unlock Your Creative Flow&quot;,&quot;description&quot;:&quot;Receive custom prompts that reflect your writing style, helping you push past creative blocks and spark new ideas for your projects.&quot;,&quot;type&quot;:&quot;Text&quot;},{&quot;id&quot;:&quot;674e87971216fac05fdd12e6&quot;,&quot;title&quot;:&quot;Create a Futuristic City Skyline at Night&quot;,&quot;description&quot;:&quot;A vibrant cityscape featuring towering skyscrapers with glowing neon lights, flying vehicles, and advanced architecture. The night sky is filled with stars, and the city is alive with energy and technology.&quot;,&quot;type&quot;:&quot;Image&quot;},{&quot;id&quot;:&quot;674e87b51216fac05fdd12e9&quot;,&quot;title&quot;:&quot;Design a Majestic Mountain Range&quot;,&quot;description&quot;:&quot;A breathtaking view of snow-capped mountains at sunrise, with clouds drifting around the peaks. A tranquil lake reflects the mountains below, and a hiker is standing on a ridge, taking in the scene.&quot;,&quot;type&quot;:&quot;Image&quot;}],&quot;message&quot;:&quot;Prompts fetched successfully&quot;}</code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-c92d79d0-2bc0-402e-820e-4050417ea8d7">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >Status code is 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >Validate data type should be text</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+            <div id="folder-087ed77f-b942-4bc3-bbed-f06746bf2fcc" class="card-deck iteration-0">
+            <div class="row iteration-0">
+                <div class="col-sm-12 mb-3 iteration-0">
+                <div class="card iteration-0">
+                    <div class="card-header  bg-success iteration-0">
+                        <a data-toggle="collapse" href="#" data-target="#collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc" aria-expanded="false" aria-controls="collapse" id="requests-087ed77f-b942-4bc3-bbed-f06746bf2fcc" class="collapsed text-white z-block">
+                    Iteration: 1 - sign_in_github <i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
+                </a>
+                    </div>
+                    <div id="collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc" class="collapse" aria-labelledby="requests-087ed77f-b942-4bc3-bbed-f06746bf2fcc">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Request Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request Method:</strong> <span class="badge-outline-success badge badge-success"> GET</span><br>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Request URL:</strong> <a href="https://github.com/u2f/login_fragment?is_emu_login&#x3D;false&amp;mobile_ios&#x3D;false&amp;return_to&#x3D;%2Flogin%2Foauth%2Fauthorize%3Fclient_id%3DOv23liZsEtUA0J32epN8%26redirect_uri%3Dhttps%253A%252F%252Fapi.echogpt.live%252Fauth%252Fgithub%252Fcallback%26response_type%3Dcode%26scope%3Duser%253Aemail&amp;ajax&#x3D;true" target="_blank">https://github.com/u2f/login_fragment?is_emu_login&#x3D;false&amp;mobile_ios&#x3D;false&amp;return_to&#x3D;%2Flogin%2Foauth%2Fauthorize%3Fclient_id%3DOv23liZsEtUA0J32epN8%26redirect_uri%3Dhttps%253A%252F%252Fapi.echogpt.live%252Fauth%252Fgithub%252Fcallback%26response_type%3Dcode%26scope%3Duser%253Aemail&amp;ajax&#x3D;true</a><br>
+                                    </div>
+                                </div>
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Information</h5>
+                                    <span><i class="fas fa-info-circle"></i></span><strong> Response Code:</strong> <span class="float-right badge-outline badge badge-success"> 200 - OK</span><br>
+                                    <span><i class="fas fa-stopwatch"></i></span><strong> Mean time per request:</strong> <span class="float-right badge-outline badge badge-success"> 446ms</span><br>
+                                    <span><i class="fas fa-database"></i></span><strong> Mean size per request:</strong> <span class="float-right badge-outline badge badge-success"> 12.47KB</span><br>
+                                    <hr>
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Test Pass Percentage</h5>
+                                    <div>
+                                        <div class="progress" style="height: 40px;">
+                                            <div class="progress-bar  bg-success" style="width: 100%" role="progressbar">
+                                            <h5 style="padding-top:5px;"><strong>100 %</strong></h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 mb-3">
+                                <div class="card-deck">
+                                <div class="card border-info" style="width: 50rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-uppercase text-white text-center bg-info">Request Headers</h5>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered">
+                                            <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-nowrap"></td>
+                                                        <td class="text-wrap"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">User-Agent</td>
+                                                        <td class="text-wrap">PostmanRuntime/7.39.1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept</td>
+                                                        <td class="text-wrap">*/*</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Cache-Control</td>
+                                                        <td class="text-wrap">no-cache</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Postman-Token</td>
+                                                        <td class="text-wrap">e9f1ee52-c2b1-4c7d-bacd-6589b137eb1d</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Host</td>
+                                                        <td class="text-wrap">github.com</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Accept-Encoding</td>
+                                                        <td class="text-wrap">gzip, deflate, br</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-nowrap">Connection</td>
+                                                        <td class="text-wrap">keep-alive</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Headers</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                        <thead class="thead-light text-center"><tr><th>Header Name</th><th>Header Value</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-nowrap">Date</td>
+                                                    <td class="text-wrap">Tue, 26 Aug 2025 23:11:43 GMT</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Type</td>
+                                                    <td class="text-wrap">text/html; charset&#x3D;utf-8</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Vary</td>
+                                                    <td class="text-wrap">X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With,Accept-Encoding, Accept, X-Requested-With</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">ETag</td>
+                                                    <td class="text-wrap">W/&quot;e96966f686819d1b4ef2e8eb60c69dfa&quot;</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Cache-Control</td>
+                                                    <td class="text-wrap">max-age&#x3D;0, private, must-revalidate</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Set-Cookie</td>
+                                                    <td class="text-wrap">_device_id&#x3D;ef080f0922de4960138277a7ff12f6c9; path&#x3D;/; expires&#x3D;Wed, 26 Aug 2026 23:11:43 GMT; secure; HttpOnly; SameSite&#x3D;Lax</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Set-Cookie</td>
+                                                    <td class="text-wrap">logged_in&#x3D;no; domain&#x3D;github.com; path&#x3D;/; expires&#x3D;Wed, 26 Aug 2026 23:11:43 GMT; secure; HttpOnly; SameSite&#x3D;Lax</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Set-Cookie</td>
+                                                    <td class="text-wrap">_gh_sess&#x3D;FZQIKfDhajbEx%2FtCLYgYt1I%2BduFH46JJg7BM5hVbwK9OMftlmITKyqLQw4KzDHzduvLBEVTRvvZ%2Fn9BzyZLi4ZeOGBqzfldJ%2FgU2LzUVdb6UX82YJNpRqvcHGHtNbe3HtF6Flng3%2B6rn%2BH33T3LfsvXjZAetFMGoVR%2BteXaL1R%2FuyIA44NH3UD3md1nEUyn1%2BgymmrjpVVPCOaQGvVzfCKN0tuHhv%2F%2FPu5%2B%2B%2FgLfrlm3dCdu7a4hJ5DiO7Y%2Fp0VzUK6GIlSUJpDEG2JgnTpKd5An%2BYTmDpHlIcdn7A9at5hlYB22wLhS4vZOjMHWxrr0JNEGPP6YUhaPSSRSR9ycOkczV6VRQDe7eZx2gHtN57Yvz4hawYRLVFMYMxRu%2B%2B6%2FJjYhrgK9khIey0NCX4G1mTrgQ0DxJQ7dh8ayoBRq1N1fIPv3a96nmUxFdRW3XRv0KaLmLo94hgUxOSKI2LtvjLONuHY%2BR0SibOlczx8Fjy4Rijj7--DaNpALt%2FEwHvC11z--laVpeFra4fYKSisa8cC3PA%3D%3D; path&#x3D;/; secure; HttpOnly; SameSite&#x3D;Lax</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Strict-Transport-Security</td>
+                                                    <td class="text-wrap">max-age&#x3D;31536000; includeSubdomains; preload</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Frame-Options</td>
+                                                    <td class="text-wrap">deny</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-Content-Type-Options</td>
+                                                    <td class="text-wrap">nosniff</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-XSS-Protection</td>
+                                                    <td class="text-wrap">0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Referrer-Policy</td>
+                                                    <td class="text-wrap">origin-when-cross-origin, strict-origin-when-cross-origin</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Security-Policy</td>
+                                                    <td class="text-wrap">default-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src &#x27;self&#x27; uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net/ productionresultssa1.blob.core.windows.net/ productionresultssa2.blob.core.windows.net/ productionresultssa3.blob.core.windows.net/ productionresultssa4.blob.core.windows.net/ productionresultssa5.blob.core.windows.net/ productionresultssa6.blob.core.windows.net/ productionresultssa7.blob.core.windows.net/ productionresultssa8.blob.core.windows.net/ productionresultssa9.blob.core.windows.net/ productionresultssa10.blob.core.windows.net/ productionresultssa11.blob.core.windows.net/ productionresultssa12.blob.core.windows.net/ productionresultssa13.blob.core.windows.net/ productionresultssa14.blob.core.windows.net/ productionresultssa15.blob.core.windows.net/ productionresultssa16.blob.core.windows.net/ productionresultssa17.blob.core.windows.net/ productionresultssa18.blob.core.windows.net/ productionresultssa19.blob.core.windows.net/ github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com; font-src github.githubassets.com; form-action &#x27;self&#x27; github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors &#x27;none&#x27;; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com; img-src &#x27;self&#x27; data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com/ user-images.githubusercontent.com/ private-user-images.githubusercontent.com opengraph.githubassets.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com objects-origin.githubusercontent.com *.githubusercontent.com; manifest-src &#x27;self&#x27;; media-src github.com user-images.githubusercontent.com/ secured-user-images.githubusercontent.com/ private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com; script-src github.githubassets.com; style-src &#x27;unsafe-inline&#x27; github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Content-Encoding</td>
+                                                    <td class="text-wrap">gzip</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Transfer-Encoding</td>
+                                                    <td class="text-wrap">chunked</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">Server</td>
+                                                    <td class="text-wrap">github.com</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="text-nowrap">X-GitHub-Request-Id</td>
+                                                    <td class="text-wrap">C753:8F7E3:C356E:F70ED:68AE3F2F</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="col-sm-12 mb-3">
+                            <div class="card-deck">
+                            <div class="card border-info" style="width: 50rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
+                                        <div class="dyn-height">
+                                                <pre><code id="copyText-1fd718c0-3d64-49eb-9152-9a895e94e937" class="prettyPrint">&lt;div class&#x3D;&quot;authentication-divider js-webauthn-login-divider&quot; &gt;
+          &lt;span&gt;or&lt;/span&gt;
+        &lt;/div&gt;
+          &lt;!-- &#x27;&quot;&#x60; --&gt;&lt;!-- &lt;/textarea&gt;&lt;/xmp&gt; --&gt;&lt;/option&gt;&lt;/form&gt;&lt;form hidden&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-conditional-webauthn-placeholder&quot; data-webauthn-sign-request&#x3D;&quot;{&amp;quot;publicKey&amp;quot;:{&amp;quot;userVerification&amp;quot;:&amp;quot;required&amp;quot;,&amp;quot;timeout&amp;quot;:60000,&amp;quot;challenge&amp;quot;:&amp;quot;vWBrY_mH_PO3JwSVrsiuP200lDYF6PRu9xdXxBD0zkY&amp;quot;,&amp;quot;allowCredentials&amp;quot;:[],&amp;quot;rpId&amp;quot;:&amp;quot;github.com&amp;quot;},&amp;quot;mediation&amp;quot;:&amp;quot;conditional&amp;quot;}&quot; data-turbo&#x3D;&quot;false&quot; action&#x3D;&quot;/session&quot; accept-charset&#x3D;&quot;UTF-8&quot; method&#x3D;&quot;post&quot;&gt;&lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;authenticity_token&quot; value&#x3D;&quot;Yi7hL2VFKKyVDSAWyIHJnKmdXnE8CbDBpb1P40dNfMznj6yDB5aO_tDVnZYtY-OyatfG_o23FUWPM0V9ftNKWw&quot; /&gt;    &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;webauthn_response&quot; class&#x3D;&quot;js-conditional-webauthn-response&quot;&gt;
+            
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;webauthn-conditional&quot; value&#x3D;&quot;true&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-support&quot; name&#x3D;&quot;javascript-support&quot; value&#x3D;&quot;unknown&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-webauthn-support&quot; name&#x3D;&quot;webauthn-support&quot; value&#x3D;&quot;unknown&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-webauthn-iuvpaa-support&quot; name&#x3D;&quot;webauthn-iuvpaa-support&quot; value&#x3D;&quot;unknown&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;return_to&quot; id&#x3D;&quot;return_to&quot; value&#x3D;&quot;/login/oauth/authorize?client_id&#x3D;Ov23liZsEtUA0J32epN8&amp;amp;redirect_uri&#x3D;https%3A%2F%2Fapi.echogpt.live%2Fauth%2Fgithub%2Fcallback&amp;amp;response_type&#x3D;code&amp;amp;scope&#x3D;user%3Aemail&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;allow_signup&quot; id&#x3D;&quot;allow_signup&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;client_id&quot; id&#x3D;&quot;client_id&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;integration&quot; id&#x3D;&quot;integration&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;text&quot; name&#x3D;&quot;required_field_32cc&quot; hidden&#x3D;&quot;hidden&quot; class&#x3D;&quot;form-control&quot; /&gt;&lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;timestamp&quot; value&#x3D;&quot;1756249903407&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;&lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;timestamp_secret&quot; value&#x3D;&quot;92c4c4c622a7415557547113f7322beeb2c74062998d10e06935af0b40332d32&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        
+        &lt;/form&gt;
+          &lt;div class&#x3D;&quot;js-webauthn-login-section&quot; hidden&gt;
+            &lt;noscript&gt;
+              &lt;div class&#x3D;&quot;mt-3 ml-1&quot;&gt; To login using passkeys, ensure that JavaScript is enabled in your browser. &lt;/div&gt;
+            &lt;/noscript&gt;
+            &lt;!-- &#x27;&quot;&#x60; --&gt;&lt;!-- &lt;/textarea&gt;&lt;/xmp&gt; --&gt;&lt;/option&gt;&lt;/form&gt;&lt;form class&#x3D;&quot;js-webauthn-form&quot; data-turbo&#x3D;&quot;false&quot; action&#x3D;&quot;/session&quot; accept-charset&#x3D;&quot;UTF-8&quot; method&#x3D;&quot;post&quot;&gt;&lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;authenticity_token&quot; value&#x3D;&quot;um7GlzL2eYZIbU8X-4BH2-TAqbrDhuiKnSg4zVb3CLM_z4s7UCXf1A218pceYm31J4oxNXI4TQ63pjJTb2k-JA&quot; /&gt;      &lt;div class&#x3D;&quot;webauthentication-form-body&quot;&gt;
+                
+        &lt;webauthn-get
+          data-target&#x3D;&quot;sudo-credential-options.webauthnGet&quot;
+          data-target&#x3D;&quot;sudo-auth.webauthnGet&quot;
+          data-json&#x3D;&quot;{&amp;quot;publicKey&amp;quot;:{&amp;quot;userVerification&amp;quot;:&amp;quot;required&amp;quot;,&amp;quot;timeout&amp;quot;:60000,&amp;quot;challenge&amp;quot;:&amp;quot;vWBrY_mH_PO3JwSVrsiuP200lDYF6PRu9xdXxBD0zkY&amp;quot;,&amp;quot;allowCredentials&amp;quot;:[],&amp;quot;rpId&amp;quot;:&amp;quot;github.com&amp;quot;}}&quot;
+          subtle-login
+        &gt;
+          &lt;noscript&gt;
+            &lt;p class&#x3D;&quot;webauthn-message js-webauthn-message&quot;&gt;
+              &lt;x-banner data-dismiss-scheme&#x3D;&quot;none&quot; data-view-component&#x3D;&quot;true&quot;&gt;
+          &lt;div data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner flash text-left mb-3 p-0&quot;&gt;
+              &lt;div class&#x3D;&quot;Banner-visual&quot;&gt;
+                &lt;svg aria-hidden&#x3D;&quot;true&quot; height&#x3D;&quot;16&quot; viewBox&#x3D;&quot;0 0 16 16&quot; version&#x3D;&quot;1.1&quot; width&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;octicon octicon-alert&quot;&gt;
+            &lt;path d&#x3D;&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+              &lt;/div&gt;
+            &lt;div data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner-message&quot;&gt;
+              &lt;p class&#x3D;&quot;Banner-title&quot; data-target&#x3D;&quot;x-banner.titleText&quot;&gt;
+                Enable JavaScript to use your passkey.
+        &lt;/p&gt;
+        &lt;/div&gt;&lt;/div&gt;&lt;/x-banner&gt;    &lt;/p&gt;
+          &lt;/noscript&gt;
+        
+            &lt;x-banner data-dismiss-scheme&#x3D;&quot;none&quot; data-view-component&#x3D;&quot;true&quot;&gt;
+          &lt;div data-target&#x3D;&quot;webauthn-get.passkeysUnsupportedMessage&quot; hidden&#x3D;&quot;hidden&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner flash Banner--warning flash-warn text-left mb-3 p-0&quot;&gt;
+              &lt;div class&#x3D;&quot;Banner-visual&quot;&gt;
+                &lt;svg aria-hidden&#x3D;&quot;true&quot; height&#x3D;&quot;16&quot; viewBox&#x3D;&quot;0 0 16 16&quot; version&#x3D;&quot;1.1&quot; width&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;octicon octicon-alert&quot;&gt;
+            &lt;path d&#x3D;&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+              &lt;/div&gt;
+            &lt;div data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner-message&quot;&gt;
+              &lt;p class&#x3D;&quot;Banner-title&quot; data-target&#x3D;&quot;x-banner.titleText&quot;&gt;
+              This browser or device is reporting partial passkey support.
+        &lt;/p&gt;
+        &lt;/div&gt;&lt;/div&gt;&lt;/x-banner&gt;
+          &lt;x-banner data-dismiss-scheme&#x3D;&quot;none&quot; data-view-component&#x3D;&quot;true&quot;&gt;
+          &lt;div data-target&#x3D;&quot;webauthn-get.unsupportedMessage&quot; hidden&#x3D;&quot;hidden&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner flash Banner--warning flash-warn text-left mb-3 p-0&quot;&gt;
+              &lt;div class&#x3D;&quot;Banner-visual&quot;&gt;
+                &lt;svg aria-hidden&#x3D;&quot;true&quot; height&#x3D;&quot;16&quot; viewBox&#x3D;&quot;0 0 16 16&quot; version&#x3D;&quot;1.1&quot; width&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;octicon octicon-alert&quot;&gt;
+            &lt;path d&#x3D;&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+              &lt;/div&gt;
+            &lt;div data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner-message&quot;&gt;
+              &lt;p class&#x3D;&quot;Banner-title&quot; data-target&#x3D;&quot;x-banner.titleText&quot;&gt;
+            Webauthn isn&#x27;t supported. Use a different browser or device to use your passkey.
+        &lt;/p&gt;
+        &lt;/div&gt;&lt;/div&gt;&lt;/x-banner&gt;
+          &lt;x-banner data-dismiss-scheme&#x3D;&quot;none&quot; data-view-component&#x3D;&quot;true&quot;&gt;
+          &lt;div data-targets&#x3D;&quot;webauthn-get.messages&quot; data-target&#x3D;&quot;webauthn-get.errorMessage&quot; hidden&#x3D;&quot;hidden&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner flash Banner--error flash-error text-left mb-3 p-0&quot;&gt;
+              &lt;div class&#x3D;&quot;Banner-visual&quot;&gt;
+                &lt;svg aria-hidden&#x3D;&quot;true&quot; height&#x3D;&quot;16&quot; viewBox&#x3D;&quot;0 0 16 16&quot; version&#x3D;&quot;1.1&quot; width&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;octicon octicon-alert&quot;&gt;
+            &lt;path d&#x3D;&quot;M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+              &lt;/div&gt;
+            &lt;div data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Banner-message&quot;&gt;
+              &lt;p class&#x3D;&quot;Banner-title&quot; data-target&#x3D;&quot;x-banner.titleText&quot;&gt;
+            &lt;span role&#x3D;&quot;alert&quot; data-target&#x3D;&quot;webauthn-get.errorText&quot;&gt; Authentication failed. &lt;/span&gt;
+        &lt;/p&gt;
+        &lt;/div&gt;&lt;/div&gt;&lt;/x-banner&gt;
+          &lt;p data-targets&#x3D;&quot;webauthn-get.messages&quot; data-target&#x3D;&quot;webauthn-get.waitingMessage&quot; class&#x3D;&quot;my-3 text-center color-fg-muted&quot; hidden&gt;
+            &lt;span data-view-component&#x3D;&quot;true&quot;&gt;
+          &lt;svg style&#x3D;&quot;box-sizing: content-box; color: var(--color-icon-primary);&quot; width&#x3D;&quot;16&quot; height&#x3D;&quot;16&quot; viewBox&#x3D;&quot;0 0 16 16&quot; fill&#x3D;&quot;none&quot; aria-hidden&#x3D;&quot;true&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;v-align-middle mr-2 anim-rotate&quot;&gt;
+            &lt;circle cx&#x3D;&quot;8&quot; cy&#x3D;&quot;8&quot; r&#x3D;&quot;7&quot; stroke&#x3D;&quot;currentColor&quot; stroke-opacity&#x3D;&quot;0.25&quot; stroke-width&#x3D;&quot;2&quot; vector-effect&#x3D;&quot;non-scaling-stroke&quot; fill&#x3D;&quot;none&quot; /&gt;
+            &lt;path d&#x3D;&quot;M15 8a7.002 7.002 0 00-7-7&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; stroke-linecap&#x3D;&quot;round&quot; vector-effect&#x3D;&quot;non-scaling-stroke&quot; /&gt;
+        &lt;/svg&gt;    &lt;span class&#x3D;&quot;sr-only&quot;&gt;Loading&lt;/span&gt;
+        &lt;/span&gt;
+            Waiting for input from browser interaction...
+          &lt;/p&gt;
+          &lt;button data-target&#x3D;&quot;webauthn-get.button&quot; data-action&#x3D;&quot;click:webauthn-get#prompt&quot; data-retry-message&#x3D;&quot;Retry passkey&quot; type&#x3D;&quot;button&quot; disabled&#x3D;&quot;disabled&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;js-webauthn-confirm-button btn btn-block Button--secondary Button--medium Button mt-0&quot;&gt;  &lt;span class&#x3D;&quot;Button-content&quot;&gt;
+              &lt;span class&#x3D;&quot;Button-visual Button-leadingVisual&quot;&gt;
+                &lt;svg aria-hidden&#x3D;&quot;true&quot; height&#x3D;&quot;16&quot; viewBox&#x3D;&quot;0 0 16 16&quot; version&#x3D;&quot;1.1&quot; width&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;octicon octicon-passkey-fill color-fg-inherit&quot;&gt;
+            &lt;path d&#x3D;&quot;M2.743 4.757a3.757 3.757 0 1 1 5.851 3.119 5.991 5.991 0 0 1 2.15 1.383c.17.17.257.405.258.646.003.598.001 1.197 0 1.795L11 12.778v.721a.5.5 0 0 1-.5.5H1.221a.749.749 0 0 1-.714-.784 6.004 6.004 0 0 1 3.899-5.339 3.754 3.754 0 0 1-1.663-3.119Z&quot;&gt;&lt;/path&gt;&lt;path d&#x3D;&quot;M15.75 6.875c0 .874-.448 1.643-1.127 2.09a.265.265 0 0 0-.123.22v.59c0 .067-.026.13-.073.177l-.356.356a.125.125 0 0 0 0 .177l.356.356c.047.047.073.11.073.176v.231c0 .067-.026.13-.073.177l-.356.356a.125.125 0 0 0 0 .177l.356.356c.047.047.073.11.073.177v.287a.247.247 0 0 1-.065.168l-.8.88a.52.52 0 0 1-.77 0l-.8-.88a.247.247 0 0 1-.065-.168V9.185a.264.264 0 0 0-.123-.22 2.5 2.5 0 1 1 3.873-2.09ZM14 6.5a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+              &lt;/span&gt;
+            &lt;span class&#x3D;&quot;Button-label&quot;&gt;&lt;span data-target&#x3D;&quot;webauthn-get.buttonText&quot;&gt;Continue with passkey&lt;/span&gt;&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;/webauthn-get&gt;
+        
+                &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;webauthn_response&quot; class&#x3D;&quot;js-webauthn-response&quot;&gt;
+                
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;webauthn-conditional&quot; value&#x3D;&quot;false&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-support&quot; name&#x3D;&quot;javascript-support&quot; value&#x3D;&quot;unknown&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-webauthn-support&quot; name&#x3D;&quot;webauthn-support&quot; value&#x3D;&quot;unknown&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; class&#x3D;&quot;js-webauthn-iuvpaa-support&quot; name&#x3D;&quot;webauthn-iuvpaa-support&quot; value&#x3D;&quot;unknown&quot;&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;return_to&quot; id&#x3D;&quot;return_to&quot; value&#x3D;&quot;/login/oauth/authorize?client_id&#x3D;Ov23liZsEtUA0J32epN8&amp;amp;redirect_uri&#x3D;https%3A%2F%2Fapi.echogpt.live%2Fauth%2Fgithub%2Fcallback&amp;amp;response_type&#x3D;code&amp;amp;scope&#x3D;user%3Aemail&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;allow_signup&quot; id&#x3D;&quot;allow_signup&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;client_id&quot; id&#x3D;&quot;client_id&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;integration&quot; id&#x3D;&quot;integration&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        &lt;input type&#x3D;&quot;text&quot; name&#x3D;&quot;required_field_959c&quot; hidden&#x3D;&quot;hidden&quot; class&#x3D;&quot;form-control&quot; /&gt;&lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;timestamp&quot; value&#x3D;&quot;1756249903410&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;&lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;timestamp_secret&quot; value&#x3D;&quot;8d9b6a5a79bf61df94e015daf20784a18eb3ffe460629348358880ca9d669df0&quot; autocomplete&#x3D;&quot;off&quot; class&#x3D;&quot;form-control&quot; /&gt;
+        
+              &lt;/div&gt;
+        &lt;/form&gt;  &lt;/div&gt;
+          &lt;!-- &#x27;&quot;&#x60; --&gt;&lt;!-- &lt;/textarea&gt;&lt;/xmp&gt; --&gt;&lt;/option&gt;&lt;/form&gt;&lt;form data-turbo&#x3D;&quot;false&quot; action&#x3D;&quot;/sessions/social/google/initiate&quot; accept-charset&#x3D;&quot;UTF-8&quot; method&#x3D;&quot;get&quot;&gt;
+            &lt;input type&#x3D;&quot;hidden&quot; name&#x3D;&quot;return_to&quot; value&#x3D;&quot;/login/oauth/authorize?client_id&#x3D;Ov23liZsEtUA0J32epN8&amp;amp;redirect_uri&#x3D;https%3A%2F%2Fapi.echogpt.live%2Fauth%2Fgithub%2Fcallback&amp;amp;response_type&#x3D;code&amp;amp;scope&#x3D;user%3Aemail&quot; &gt;
+            &lt;button data-disable-with&#x3D;&quot;Continuing with Google...&quot; type&#x3D;&quot;submit&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;Button--secondary Button--medium Button Button--fullWidth mt-2&quot;&gt;  &lt;span class&#x3D;&quot;Button-content&quot;&gt;
+              &lt;span class&#x3D;&quot;Button-visual Button-leadingVisual&quot;&gt;
+                &lt;svg width&#x3D;&quot;16&quot; height&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot;&gt;        &lt;svg aria-hidden&#x3D;&quot;true&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot; viewBox&#x3D;&quot;0 0 16 16&quot; width&#x3D;&quot;16&quot; height&#x3D;&quot;16&quot; data-view-component&#x3D;&quot;true&quot; class&#x3D;&quot;octicon color-fg-default&quot;&gt;
+          &lt;g clip-path&#x3D;&quot;url(#clip0_643_9687)&quot;&gt;
+            &lt;path d&#x3D;&quot;M8.00018 3.16667C9.18018 3.16667 10.2368 3.57333 11.0702 4.36667L13.3535 2.08333C11.9668 0.793333 10.1568 0 8.00018 0C4.87352 0 2.17018 1.79333 0.853516 4.40667L3.51352 6.47C4.14352 4.57333 5.91352 3.16667 8.00018 3.16667Z&quot; fill&#x3D;&quot;#EA4335&quot;&gt;&lt;/path&gt;
+            &lt;path d&#x3D;&quot;M15.66 8.18335C15.66 7.66002 15.61 7.15335 15.5333 6.66669H8V9.67335H12.3133C12.12 10.66 11.56 11.5 10.72 12.0667L13.2967 14.0667C14.8 12.6734 15.66 10.6134 15.66 8.18335Z&quot; fill&#x3D;&quot;#4285F4&quot;&gt;&lt;/path&gt;
+            &lt;path d&#x3D;&quot;M3.51 9.53001C3.35 9.04668 3.25667 8.53334 3.25667 8.00001C3.25667 7.46668 3.34667 6.95334 3.51 6.47001L0.85 4.40668C0.306667 5.48668 0 6.70668 0 8.00001C0 9.29334 0.306667 10.5133 0.853333 11.5933L3.51 9.53001Z&quot; fill&#x3D;&quot;#FBBC05&quot;&gt;&lt;/path&gt;
+            &lt;path d&#x3D;&quot;M8.0001 16C10.1601 16 11.9768 15.29 13.2968 14.0633L10.7201 12.0633C10.0034 12.5467 9.0801 12.83 8.0001 12.83C5.91343 12.83 4.14343 11.4233 3.5101 9.52667L0.850098 11.59C2.1701 14.2067 4.87343 16 8.0001 16Z&quot; fill&#x3D;&quot;#34A853&quot;&gt;&lt;/path&gt;
+          &lt;/g&gt;
+          &lt;defs&gt;
+            &lt;clipPath id&#x3D;&quot;clip0_643_9687&quot;&gt;
+              &lt;rect width&#x3D;&quot;16&quot; height&#x3D;&quot;16&quot; fill&#x3D;&quot;white&quot;&gt;&lt;/rect&gt;
+            &lt;/clipPath&gt;
+          &lt;/defs&gt;
+        &lt;/svg&gt;
+        &lt;/svg&gt;
+              &lt;/span&gt;
+            &lt;span class&#x3D;&quot;Button-label&quot;&gt;Continue with Google&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/button&gt;
+        &lt;/form&gt;
+        
+        
+        </code></pre>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-1fd718c0-3d64-49eb-9152-9a895e94e937">Copy to Clipboard</button>
+                                        </div>
+                                </div>
+                            </div>
+                            </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="card border-info">
+                                <div class="card-body">
+                                <h5 class="card-title text-uppercase text-white text-center bg-info">Test Information</h5>
+                                    <div class="table-responsive text-nowrap">
+                                        <table class="datatable table table-hover">
+                                        <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
+                                            <tbody>
+                                                <tr >
+                                                    <td >Status code is 200</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >Status code name has string</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr class="bg-light">
+                                                    <td><strong>Total</strong></td>
+                                                    <td class="text-center">2</td>
+                                                    <td class="text-center">0</td>
+                                                    <td class="text-center">0</td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                    </div>
+                                    <div class="row d-none">
+                                    <div class="col-sm-12 mb-3">
+                                        <div class="card-deck">
+                                        <div class="card border-danger" style="width: 50rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-uppercase text-white text-center bg-danger">Test Failure</h5>
+                                                <div class="table-responsive">
+                                                    <table class="table table-hover">
+                                                    <thead><tr class="text-nowrap"><th>Test Name</th><th>Assertion Error</th></tr></thead>
+                                                        <tbody>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.2.1/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/v/bs4/dt-1.10.18/datatables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.0/clipboard.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/remarkable/1.7.1/remarkable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.1.2/highlight.min.js"></script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<!-- Set slider initial position depending on the localstorage state -->
+
+<script>
+(function () {
+  var sliderChecked = true;
+  if (localStorage.getItem('theme') === 'theme-light') {
+    setTheme('theme-light');
+    sliderChecked = false;
+  } else {
+    setTheme('theme-dark');
+    sliderChecked = true;
+  }
+  $(document).ready( function () {
+    document.getElementById('slider').checked = sliderChecked;
+  });
+})();
+</script>
+
+<!-- Data Table Configuration -->
+
+<script>
+$(document).ready( function () {
+    $('.datatable').DataTable({
+        "retrieve": true,
+        "paging": false,
+        "info": false,
+        "fixedColumns":   {
+            "heightMatch": 'none'
+        }
+    });
+});
+</script>
+
+<!-- Tooltip Configuration -->
+
+<script>
+$(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip({
+        trigger : 'hover'
+    })
+})
+</script>
+
+<!-- Show/Hide The Folders -->
+
+<script>
+$('#openAll').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#folder-c3eb372a-9a39-4821-b91d-77a022ce8f57-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-c3eb372a-9a39-4821-b91d-77a022ce8f57-iteration-0').addClass('show')
+        $('#openAll').html("Collapse Folders");
+        break;
+    case 2:
+            $('#folder-c3eb372a-9a39-4821-b91d-77a022ce8f57-iteration-0').addClass('collapsed')
+            $('#folder-collapse-c3eb372a-9a39-4821-b91d-77a022ce8f57-iteration-0').removeClass('show')
+        $('#openAll').html("Expand Folders");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Requests -->
+
+<script>
+$('#openAllRequests').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#requests-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('collapsed')
+            $('#collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('collapsed')
+            $('#requests-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('show')
+            $('#collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('show')
+            $('#requests-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('collapsed')
+            $('#collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('collapsed')
+            $('#requests-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('show')
+            $('#collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('show')
+            $('#requests-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('collapsed')
+            $('#collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('collapsed')
+            $('#requests-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('show')
+            $('#collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('show')
+        $('#openAllRequests').html("Collapse Requests");
+        break;
+    case 2:
+            $('#requests-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('collapsed')
+            $('#collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('collapsed')
+            $('#requests-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('show')
+            $('#collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('show')
+            $('#requests-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('collapsed')
+            $('#collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('collapsed')
+            $('#requests-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('show')
+            $('#collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('show')
+            $('#requests-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('collapsed')
+            $('#collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('collapsed')
+            $('#requests-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('show')
+            $('#collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('show')
+        $('#openAllRequests').html("Expand Requests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Skipped Tests -->
+
+<script>
+$('#openAllSkipped').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#skipped-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('collapsed')
+            $('#skipped-collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('collapsed')
+            $('#skipped-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('show')
+            $('#skipped-collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('show')
+            $('#skipped-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('collapsed')
+            $('#skipped-collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('collapsed')
+            $('#skipped-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('show')
+            $('#skipped-collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('show')
+            $('#skipped-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('collapsed')
+            $('#skipped-collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('collapsed')
+            $('#skipped-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('show')
+            $('#skipped-collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('show')
+        $('#openAllSkipped').html("Collapse All Skipped Tests");
+        break;
+    case 2:
+            $('#skipped-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('collapsed')
+            $('#skipped-collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').addClass('collapsed')
+            $('#skipped-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('show')
+            $('#skipped-collapse-3759106c-06cc-4190-8fc8-8610aa5bc1f4').removeClass('show')
+            $('#skipped-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('collapsed')
+            $('#skipped-collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').addClass('collapsed')
+            $('#skipped-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('show')
+            $('#skipped-collapse-60954d36-f3bf-43c1-8774-e52cc8d26216').removeClass('show')
+            $('#skipped-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('collapsed')
+            $('#skipped-collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').addClass('collapsed')
+            $('#skipped-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('show')
+            $('#skipped-collapse-087ed77f-b942-4bc3-bbed-f06746bf2fcc').removeClass('show')
+        $('#openAllSkipped').html("Expand All Skipped Tests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Failures -->
+
+<script>
+$('#openAllFailed').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+let failedItemContent
+let failedItemHeading
+switch (clickCount){
+    case 1:
+        $('#openAllFailed').html("Collapse All Failed Tests");
+        break;
+    case 2:
+        $('#openAllFailed').html("Expand All Failed Tests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Pretty Print the Response Body-->
+
+<script>
+function isJSON(data)
+{
+    var ret = true;
+    try {
+            JSON.parse(data);
+    }catch(e) {
+            ret = false;
+    }
+    return ret;
+}
+
+function isXML(data)
+{
+    return (data.length > 0 && data[0] === '<');
+}
+
+// see https://gist.github.com/sente/1083506/d2834134cd070dbcc08bf42ee27dabb746a1c54d#gistcomment-2254622
+function formatXML(data) {
+    const PADDING = ' '.repeat(2); // set desired indent size here
+    const reg = /(>)(<)(\/*)/g;
+    let pad = 0;
+    xml = data.replace(reg, '$1\r\n$2$3');
+
+    return xml.split('\r\n').map((node, index) => {
+        let indent = 0;
+        if (node.match(/.+<\/\w[^>]*>$/)) {
+            indent = 0;
+        } else if (node.match(/^<\/\w/) && pad > 0) {
+            pad -= 1;
+        } else if (node.match(/^<\w[^>]*[^\/]>.*$/)) {
+            indent = 1;
+        } else {
+            indent = 0;
+        }
+
+        pad += indent;
+        return PADDING.repeat(pad - indent) + node;
+    }).join('\r\n');
+}
+
+$(".prettyPrint").each(function () {
+        var data = $(this).text();
+        // Verify whether data is JSON
+        if(isJSON(data))
+        {
+                obj = JSON.parse(data);
+                data = JSON.stringify(obj, null, 2);
+        }
+        else if(isXML(data)) {
+            data = formatXML(data);
+        }
+        $(this).text(data);
+});
+</script>
+
+
+<!-- Copy Response Body To Clipboard -->
+
+<script>
+    var clipboard = new ClipboardJS('.copyButton');
+
+    clipboard.on('success', function(e) {
+        e.clearSelection();
+        $(".copyButton").addClass("bg-success text-white")
+        e.trigger.textContent = '✔ Copied!';
+        window.setTimeout(function() {
+            $(".copyButton").removeClass("bg-success text-white")
+            e.trigger.textContent = 'Copy to Clipboard';
+        }, 2000);
+    });
+    clipboard.on('error', function(e) {
+        e.clearSelection();
+        $(".copyButton").addClass("bg-danger text-white")
+        e.trigger.textContent = '✗ Not Copied';
+        window.setTimeout(function() {
+            $(".copyButton").removeClass("bg-danger text-white")
+            e.trigger.textContent = 'Copy to Clipboard';
+        }, 2000);
+    });
+
+</script>
+
+<!-- Render the Description Markdown and link in the test failures -->
+
+<script>
+    const remarkable = new Remarkable();
+
+    const descriptions = document.querySelectorAll(".renderMarkdown");
+    descriptions.forEach(description => {
+        description.innerHTML = renderHtmlFromMarkdown(description.textContent);
+    });
+    function renderHtmlFromMarkdown(markdown) {
+        return remarkable.render(trim(markdown));
+    }
+    function trim(string) {
+        return string ? string.replace(/^ +| +$/gm, "") : string;
+    }
+</script>
+
+<!-- Show/Hide The Toggles When Scrolling The Page -->
+
+<script>
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+    document.getElementById("topOfRequestsScreen").style.display = "block";
+    document.getElementById("topOfFailuresScreen").style.display = "block";
+    document.getElementById("topOfSkippedScreen").style.display = "block";
+    document.getElementById("openAll").style.display = "none";
+    document.getElementById("openAllRequests").style.display = "none";
+
+
+  } else {
+    document.getElementById("topOfRequestsScreen").style.display = "none";
+    document.getElementById("topOfFailuresScreen").style.display = "none";
+    document.getElementById("topOfSkippedScreen").style.display = "none";
+    document.getElementById("openAll").style.display = "block";
+    document.getElementById("openAllRequests").style.display = "block";
+
+  }
+}
+
+function topFunction() {
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+}
+</script>
+
+<!-- Creates The Iteration Tabs -->
+
+<script type="text/javascript">
+    "use strict";
+
+window.onload = function () {
+
+  // set display for all blocks of response
+  var allItems = document.querySelectorAll('[class*=iteration-]');
+  allItems.forEach(function(elem){
+    elem.style.display = 'block';
+  });
+
+   
+  let totalIterations = 1;
+   
+
+  let menu = document.querySelector('#execution-menu .nav');
+
+  for(var i = 0; i < totalIterations; i++)
+  {
+    let li = document.createElement('li');
+    li.appendChild(document.createTextNode((i + 1)));
+    li.setAttribute('id', 'iteration-' + i);
+    li.classList.add("custom-tab");
+    li.classList.add("itPassed");
+
+    li.addEventListener('click', function() {
+      //set display to none for all except row
+      let allItems = document.querySelectorAll('[class*=iteration-]:not(.row)');
+      allItems.forEach(function(elem) {
+        elem.style.display = 'none';
+      })
+
+      let allMenus = document.querySelectorAll('[id*=iteration-]');
+      allMenus.forEach(function(elem){
+        elem.style.borderBottom = 'none';
+      })
+
+      this.style.borderBottom = 'solid 3px #032a33';
+
+      let items = document.querySelectorAll("." + this.id + ':not(.row)');
+      items.forEach(function(elem) {
+        elem.style.display = elem.style.display == 'block' ? 'none' : 'block';
+      })
+    });
+    menu.appendChild(li);
+  }
+
+  //shows first tab data
+  document.getElementById('iteration-0').click();
+  document.getElementById('iterationSelected').innerHTML = `Iteration ${document.getElementById('iteration-0').innerHTML} selected`
+
+}
+</script>
+
+<!-- Create the Selected Iteration Label -->
+
+<script>
+$(document).ready(function(){
+    $(function() {
+        $("#iterationList li").click(function() {
+            document.getElementById('iterationSelected').innerHTML = "Iteration " + this.innerHTML + " selected"
+        });
+    });
+});
+</script>
+
+<!-- Filter Action for the Iterations -->
+
+<script>
+$("#filterInput").on("input paste", function() {
+    var value = $(this).val();
+    $("#iterationList li").filter(function() {
+	    $("#showOnlyFailures").data("clickCount") ? $("#showOnlyFailures").click():null;
+        $(this).toggle($(this).text().indexOf(value) > -1)
+    });
+});
+</script>
+
+<!-- Showing the Failed Interations -->
+
+<script>
+$('#showOnlyFailures').on('click', function(e) {
+    let clickCount = $(this).data("clickCount") || 1
+	$("#filterInput").val()!="" && clickCount==1 ? $("#filterInput").val('').trigger('input'): null;
+    let selectedIteration = $('#iterationList li').filter(function () {
+        return $(this).css('border-bottom').indexOf("solid") > -1 && $(this).hasClass('itFailed');
+    });
+    selectedIteration.length || clickCount > 1 ? null : $("#iterationList li.itFailed")[0].click()
+    $("#iterationList li.itPassed").toggle()
+    $("div.bg-success [id*=requests]").parents('[class^="row iteration-"]').toggle();
+    clickCount = clickCount > 1 ? 1 : ++clickCount;
+    clickCount > 1 ? $("#showOnlyFailures").html("Show All Iterations") : $("#showOnlyFailures").html("Show Failed Iterations");
+    $(this).data("clickCount", clickCount)
+})
+</script>
+</body>
+</html>

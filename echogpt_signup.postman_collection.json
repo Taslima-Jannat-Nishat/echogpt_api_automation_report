@@ -1,0 +1,201 @@
+{
+	"info": {
+		"_postman_id": "c3eb372a-9a39-4821-b91d-77a022ce8f57",
+		"name": "echogpt_signup",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38490130"
+	},
+	"item": [
+		{
+			"name": "send_otp",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"  pm.response.to.have.status(201);\r",
+							"});\r",
+							"pm.test(\"Status code name has string\", () => {\r",
+							"  pm.response.to.have.status(\"Created\");\r",
+							"});\r",
+							"pm.test(\"Validate message 'OTP sent successfully' should be shown\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    var popupMessage = jsonData.data.message;\r",
+							"    console.log(popupMessage);\r",
+							"    pm.expect(\"OTP sent successfully\").to.contain(popupMessage);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"user123@gmail.com\",\r\n    \"firstName\": \"user\",\r\n    \"lastName\": \"abc\",\r\n    \"url\": \"signup\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://api.echogpt.live/auth/signup/send-otp",
+					"protocol": "https",
+					"host": [
+						"api",
+						"echogpt",
+						"live"
+					],
+					"path": [
+						"auth",
+						"signup",
+						"send-otp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "user_otp",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var jsonData = pm.response.json();\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"Validate data type should be text\", function () {\r",
+							"    // var jsonData = pm.response.json();\r",
+							"    var dataType = jsonData.data[0].type;\r",
+							"   console.log(dataType);\r",
+							"    pm.expect(\"Text\").to.eql(dataType);\r",
+							"\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.echogpt.live/v1/prompt/active",
+					"protocol": "https",
+					"host": [
+						"api",
+						"echogpt",
+						"live"
+					],
+					"path": [
+						"v1",
+						"prompt",
+						"active"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sign_in_github",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code name has string\", function () {\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "https://github.com/u2f/login_fragment?is_emu_login=false&mobile_ios=false&return_to=%2Flogin%2Foauth%2Fauthorize%3Fclient_id%3DOv23liZsEtUA0J32epN8%26redirect_uri%3Dhttps%253A%252F%252Fapi.echogpt.live%252Fauth%252Fgithub%252Fcallback%26response_type%3Dcode%26scope%3Duser%253Aemail&ajax=true",
+					"protocol": "https",
+					"host": [
+						"github",
+						"com"
+					],
+					"path": [
+						"u2f",
+						"login_fragment"
+					],
+					"query": [
+						{
+							"key": "is_emu_login",
+							"value": "false"
+						},
+						{
+							"key": "mobile_ios",
+							"value": "false"
+						},
+						{
+							"key": "return_to",
+							"value": "%2Flogin%2Foauth%2Fauthorize%3Fclient_id%3DOv23liZsEtUA0J32epN8%26redirect_uri%3Dhttps%253A%252F%252Fapi.echogpt.live%252Fauth%252Fgithub%252Fcallback%26response_type%3Dcode%26scope%3Duser%253Aemail"
+						},
+						{
+							"key": "ajax",
+							"value": "true"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		}
+	]
+}
